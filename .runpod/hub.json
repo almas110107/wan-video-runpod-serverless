@@ -8,8 +8,8 @@
     "runsOn": "GPU",
     "containerDiskInGb": 100,
     "gpuCount": 1,
-    "gpuIds": "ADA_24",
-    "allowedCudaVersions": ["12.8"],
+    "gpuIds": "AMPERE_24,ADA_24",
+    "allowedCudaVersions": ["12.9", "12.8", "12.7", "12.6", "12.5", "12.4", "12.3", "12.2", "12.1", "12.0"],
     "presets": [
       {
         "name": "Contract test (mock, no model download)",

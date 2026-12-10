@@ -30,7 +30,7 @@ no arbitrary duration/fps, no square/vertical mode, and no silent fallback to a 
 
 ### First real test
 
-- GPU: **RTX 4090 PRO, 24 GB**
+- GPU pools: **AMPERE_24** (L4/A5000/RTX 3090, cheaper) with **ADA_24** (RTX 4090) fallback
 - Network volume: **100 GB**, mounted at `/runpod-volume`
   - The pinned model repository is about 54 GB; 40 GB is not enough.
 - `Active workers = 0`
