@@ -18,7 +18,7 @@ RUN python3.10 -m pip install --upgrade pip && \
       torchaudio==2.8.0+cu128 \
       --index-url https://download.pytorch.org/whl/cu128
 
-# --- Install FlashAttention from prebuilt wheel (compatible with torch 2.7) ---
+# --- Install FlashAttention prebuilt wheel compatible with torch 2.8 ---
 RUN python3.10 -m pip install \
     https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
 
@@ -29,6 +29,7 @@ RUN python3.10 -m pip install -r /tmp/requirements.txt && rm /tmp/requirements.t
 
 # Copy application files
 COPY ./app /app
+COPY ./handler.py /app/rp_handler.py
 COPY ./wan /wan
 
 WORKDIR /app
