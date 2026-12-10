@@ -1,45 +1,28 @@
 {
   "tests": [
     {
-      "name": "text_to_video_720p_test",
+      "name": "prompt_only_720p_mock_contract",
       "input": {
         "prompt": "A beautiful sunset over the ocean with waves gently crashing on the beach",
-        "width": 1280,
-        "height": 720,
-        "duration_seconds": 3.0,
-        "fps": 24
+        "negative_prompt": "blurry, text, watermark",
+        "resolution_preset": "720p",
+        "duration_seconds": 5.0,
+        "fps": 24,
+        "num_inference_steps": 10,
+        "guidance_scale": 5.0,
+        "seed": 42
       },
-      "timeout": 600
+      "timeout": 120000
     }
   ],
   "config": {
     "gpuTypeId": "NVIDIA GeForce RTX 4090",
     "gpuCount": 1,
     "env": [
-      {
-        "key": "WAN_MODEL_TYPE",
-        "value": "TI2V-5B"
-      },
-      {
-        "key": "USE_MOCK_GENERATOR",
-        "value": "true"
-      },
-      {
-        "key": "LORA_URL_1",
-        "value": ""
-      }
+      { "key": "WAN_MODEL_TYPE", "value": "TI2V-5B" },
+      { "key": "USE_MOCK_GENERATOR", "value": "true" },
+      { "key": "REQUIRE_NETWORK_VOLUME", "value": "false" }
     ],
-    "allowedCudaVersions": [
-      "12.9",
-      "12.8",
-      "12.7",
-      "12.6",
-      "12.5",
-      "12.4",
-      "12.3",
-      "12.2",
-      "12.1",
-      "12.0"
-    ]
+    "allowedCudaVersions": ["12.9", "12.8"]
   }
 }

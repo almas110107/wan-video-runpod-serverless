@@ -117,7 +117,8 @@ def save_video(tensor,
             writer.append_data(frame)
         writer.close()
     except Exception as e:
-        logging.info(f'save_video failed, error: {e}')
+        logging.error(f'save_video failed, error: {e}')
+        raise RuntimeError(f'save_video failed: {e}') from e
 
 
 def save_image(tensor, save_file, nrow=8, normalize=True, value_range=(-1, 1)):

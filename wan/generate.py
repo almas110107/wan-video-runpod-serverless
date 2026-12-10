@@ -160,6 +160,11 @@ def _parse_args():
         default=None,
         help="The prompt to generate the video from.")
     parser.add_argument(
+        "--negative_prompt",
+        type=str,
+        default="",
+        help="Content and artifacts to avoid in the generated video.")
+    parser.add_argument(
         "--use_prompt_extend",
         action="store_true",
         default=False,
@@ -395,6 +400,7 @@ def generate(args):
             sample_solver=args.sample_solver,
             sampling_steps=args.sample_steps,
             guide_scale=args.sample_guide_scale,
+            n_prompt=args.negative_prompt,
             seed=args.base_seed,
             offload_model=args.offload_model)
     elif "ti2v" in args.task:
@@ -422,6 +428,7 @@ def generate(args):
             sample_solver=args.sample_solver,
             sampling_steps=args.sample_steps,
             guide_scale=args.sample_guide_scale,
+            n_prompt=args.negative_prompt,
             seed=args.base_seed,
             offload_model=args.offload_model)
     elif "s2v" in args.task:
@@ -454,6 +461,7 @@ def generate(args):
             sample_solver=args.sample_solver,
             sampling_steps=args.sample_steps,
             guide_scale=args.sample_guide_scale,
+            n_prompt=args.negative_prompt,
             seed=args.base_seed,
             offload_model=args.offload_model,
             init_first_frame=args.start_from_ref,
@@ -483,6 +491,7 @@ def generate(args):
             sample_solver=args.sample_solver,
             sampling_steps=args.sample_steps,
             guide_scale=args.sample_guide_scale,
+            n_prompt=args.negative_prompt,
             seed=args.base_seed,
             offload_model=args.offload_model)
 

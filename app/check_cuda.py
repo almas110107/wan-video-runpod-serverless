@@ -1,34 +1,30 @@
-import subprocess
+"""CUDA availability check. PyTorch is imported lazily so CPU-only mock mode can start without it."""
+import glob
+import logging
 import os
-import torch
+import subprocess
+
+logger = logging.getLogger(__name__)
 
 
-# Check Pytorch CUDA availability
-def _get_cuda_versions():
+def _get_cuda_versions() -> list[str]:
     versions = []
-    # Попытка получить версию через nvcc
     try:
-        output = subprocess.check_output(["nvcc", "--version"], stderr=subprocess.STDOUT)
-        versions.append(output.decode())
+        output = subprocess.check_output(["nvcc", "--version"], stderr=subprocess.STDOUT, timeout=10)
+        versions.append(output.decode(errors="replace"))
     except Exception:
-        # Проверка стандартных путей установки CUDA
-        cuda_paths = [
-            "/usr/local/cuda",
-            "/usr/local/cuda-*"
-        ]
-        for path in cuda_paths:
-            if os.path.exists(path):
-                versions.append(f"Найдена CUDA по пути: {path}")
-    return versions if versions else ["CUDA не найдена"]
+        versions.extend(path for path in glob.glob("/usr/local/cuda*") if os.path.exists(path))
+    return versions or ["CUDA not found"]
 
-def is_cuda_available():
-    if not torch.cuda.is_available():
-        print("CUDA is not available.")
-        print("Доступные версии CUDA:")
-        for v in _get_cuda_versions():
-            print(v)
+
+def is_cuda_available() -> bool:
+    try:
+        import torch
+    except ImportError:
+        logger.error("PyTorch is not installed")
         return False
-    else:
-        current_cuda_capability = torch.cuda.get_device_capability()
-        print(f"CUDA is available. Current GPU CUDA capability: {current_cuda_capability}")
-        return True
+    if not torch.cuda.is_available():
+        logger.error("CUDA is not available: %s", _get_cuda_versions())
+        return False
+    logger.info("CUDA available; device capability: %s", torch.cuda.get_device_capability())
+    return True

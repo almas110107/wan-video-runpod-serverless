@@ -5,8 +5,7 @@ pillow
 huggingface_hub[cli]>=0.24.0
 hf_transfer
 # wan requirements
-torchaudio
-opencv-python>=4.9.0.80
+opencv-python-headless>=4.9.0.80
 diffusers>=0.31.0
 transformers>=4.49.0,<=4.51.3
 xfuser>=0.4.1

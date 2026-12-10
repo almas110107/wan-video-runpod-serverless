@@ -10,11 +10,12 @@ ENV HF_HUB_ENABLE_HF_TRANSFER=1
 
 RUN mkdir -p /app
 
-# --- Install PyTorch 2.7 (CUDA 12.8) and torchvision ---
+# --- Install matching PyTorch 2.8 CUDA 12.8 packages ---
 RUN python3.10 -m pip install --upgrade pip && \
     pip install \
       torch==2.8.0+cu128 \
       torchvision==0.23.0+cu128 \
+      torchaudio==2.8.0+cu128 \
       --index-url https://download.pytorch.org/whl/cu128
 
 # --- Install FlashAttention from prebuilt wheel (compatible with torch 2.7) ---
