@@ -59,13 +59,11 @@
     }
   ],
   "config": {
-    "gpuTypeId": "NVIDIA L4",
-    "gpuCount": 1,
+    "cpuFlavor": "cpu3c-2-4",
     "env": [
       { "key": "WAN_MODEL_TYPE", "value": "TI2V-5B" },
       { "key": "USE_MOCK_GENERATOR", "value": "true" },
       { "key": "REQUIRE_NETWORK_VOLUME", "value": "false" }
-    ],
-    "allowedCudaVersions": ["12.9", "12.8", "12.7", "12.6", "12.5", "12.4", "12.3", "12.2", "12.1", "12.0"]
+    ]
   }
 }

@@ -24,6 +24,7 @@ no arbitrary duration/fps, no square/vertical mode, and no silent fallback to a 
 
 ### Mock contract test
 
+- RunPod Hub test compute: `cpu3c-2-4` (2 vCPU / 4 GB), so GPU availability cannot block the mock.
 - `USE_MOCK_GENERATOR=true`
 - `REQUIRE_NETWORK_VOLUME=false`
 - Any compatible GPU image can start, but no model/CUDA is used by the handler.
